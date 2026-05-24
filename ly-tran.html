@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Lý - Trần | Sử Việt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --main: #8B0000; 
+            --gold: #FFD700;
+            --dark: #2c1b12;
+            --bg-light: #fdfaf1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-light); color: #333; }
+
+        nav { background: #2c1b12; display: flex; justify-content: space-between; align-items: center; padding: 15px 80px; color: white; }
+        .logo { font-weight: 700; font-size: 32px; color: var(--gold); text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { color: white; text-decoration: none; }
+
+        /* HERO - Phóng to kích thước chữ */
+        .ly-tran-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/ly-tran-hero.PNG');
+            background-size: cover; background-position: center;
+            height: 65vh; display: flex; align-items: center; padding: 0 80px; color: white; border-bottom: 5px solid var(--gold);
+        }
+        .lesson-overlay h1 { font-size: 70px; margin-bottom: 15px; }
+        .lesson-overlay p { font-size: 22px; max-width: 900px; line-height: 1.6; font-weight: 300; }
+
+        /* LAYOUT - Mở rộng chiều rộng tối đa */
+        .lesson-layout { display: flex; gap: 40px; padding: 50px 80px; max-width: 1600px; margin: 0 auto; }
+        .lesson-main { flex: 2.5; }
+        .lesson-sidebar { flex: 1; }
+
+        .content-box { background: white; border-radius: 25px; padding: 40px; margin-bottom: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .content-box h2 { color: var(--main); margin-bottom: 25px; font-size: 28px; border-left: 5px solid var(--gold); padding-left: 15px; }
+
+        /* GRID SỰ KIỆN - Làm to card ra */
+        .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .event-card { background: #fffdf7; border-radius: 20px; border: 1px solid #eee; overflow: hidden; transition: 0.4s; }
+        .event-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .event-card img { width: 100%; height: 200px; object-fit: cover; }
+        .event-card h3 { padding: 20px 20px 10px; font-size: 18px; }
+        .event-card p { padding: 0 20px 20px; font-size: 14px; color: #555; }
+
+        /* GRID NHÂN VẬT */
+        .character-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 35px; }
+        .mini-character { display: flex; gap: 20px; background: #fffdf7; border-radius: 20px; border: 1px solid #eee; overflow: hidden; align-items: center; padding: 10px; }
+        .mini-character img { width: 150px; height: 150px; border-radius: 15px; object-fit: cover; }
+        .mini-character h3 { font-size: 20px; margin-bottom: 10px; }
+
+        /* NÚT BẤM */
+        .discover-btn-link { 
+            display: inline-block; padding: 12px 25px; background: var(--main); color: white !important; 
+            text-decoration: none; border-radius: 12px; font-size: 14px; font-weight: 600; 
+            margin: 0 20px 20px; transition: 0.3s; 
+        }
+        .mini-character .discover-btn-link { margin: 10px 0 0 0; }
+        .discover-btn-link:hover { background: var(--gold); color: black !important; }
+
+        /* PHẦN QUIZ - Copy y hệt Văn Lang */
+        .quiz-box { 
+            background: #fff2cc; border-radius: 25px; padding: 40px; 
+            display: flex; justify-content: space-between; align-items: center;
+            border: 2px dashed var(--gold);
+        }
+        .quiz-box h3 { font-size: 24px; color: var(--dark); margin-bottom: 10px; }
+        .quiz-box button { 
+            background: var(--dark); color: white; border: none; padding: 15px 35px; 
+            border-radius: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .quiz-box button:hover { background: var(--main); transform: scale(1.05); }
+
+        /* SIDEBAR VIDEO */
+        .video-box h2 { font-size: 22px; margin-bottom: 20px; color: var(--dark); }
+        .video-item iframe { width: 100%; height: 230px; border-radius: 20px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">SỬ VIỆT</a>
+    <ul>
+        <li><a href="index.html" class="nav-item">Trang chủ</a></li>
+        <li><a href="ly-tran.html" class="nav-item active">Hành trình lịch sử</a></li>
+        <li><a href="#" class="nav-item">Quiz</a></li>
+        <li><a href="#" class="nav-item">Nhân vật</a></li>
+    </ul>
+</nav>
+<section class="ly-tran-bg">
+    <div class="lesson-overlay">
+        <h1>NHÀ LÝ - NHÀ TRẦN</h1>
+        <p>
+            Thời kỳ phát triển rực rỡ của quốc gia Đại Việt, đánh dấu sự hoàn thiện về nhà nước,
+            văn hóa, giáo dục và đặc biệt là những chiến công hiển hách chống ngoại xâm.
+        </p>
+        <div class="lesson-info">
+            <span>📅 1009 – 1400</span>
+            <span>📍 Kinh đô Thăng Long</span>
+        </div>
+    </div>
+</section>
+
+<section class="lesson-layout">
+    <div class="lesson-main">
+        
+        <div class="content-box">
+             <h2>⭐ SỰ KIỆN NỔI BẬT</h2>
+             <div class="event-grid">
+                <a href="chi-tiet-doi-do-ve-thang-long.html" style="text-decoration: none; color: inherit;">
+                 <div class="event-card">
+                     <img src="images/kinh-do.jpg">
+                     <h3>Dời đô về Thăng Long</h3>
+                     <p>Lý Công Uẩn dời đô, mở ra kỷ nguyên Thăng Long rực rỡ.</p>
+                 </div>
+                </a>
+
+                <a href="chi-tiet-hao-khi-dong-a.html" style="text-decoration: none; color: inherit;">
+                 <div class="event-card">
+                     <img src="images/tran.jpg">
+                     <h3>Hào khí Đông A</h3>
+                     <p>3 lần đại thắng quân xâm lược Nguyên Mông lừng lẫy.</p>
+                 </div
+                </a>
+
+                <a href="chi-tiet-van-mieu.html" style="text-decoration: none; color: inherit;">
+                 <div class="event-card">
+                     <img src="images/van-mieu.PNG">
+                     <h3>Văn Miếu Quốc Tử Giám</h3>
+                     <p>Nơi đào tạo nhân tài và trường đại học đầu tiên.</p>
+                 </div>
+                </a>
+             </div>
+        </div>
+
+        <div class="character-row">
+            <div class="mini-character">
+                 <img src="images/ly-thai-to1.jpeg">
+                 <div>
+                     <h3>Lý Thái Tổ</h3>
+                     <p>Người đặt nền móng Thăng Long.</p>
+                     <a href="chi-tiet-ly-thai-to.html" class="discover-btn-link">Xem chi tiết</a>
+                 </div>
+            </div>
+            <div class="mini-character">
+                 <img src="images/tran-hung-dao.jpg">
+                 <div>
+                     <h3>Trần Hưng Đạo</h3>
+                     <p>Đại nguyên soái lừng danh thế giới.</p>
+                     <a href="chi-tiet-tran-hung-dao.html" class="discover-btn-link">Xem chi tiết</a>
+                 </div>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div>
+                <h3>🧠 QUIZ NHANH</h3>
+                <p>Trả lời câu hỏi nhanh để kiểm tra kiến thức của bạn!</p>
+            </div>
+            <button onclick="location.href='quiz.html?topic=ly-tran'">
+             Làm quiz ngay >
+            </button>
+        </div>
+    </div>
+
+    <div class="lesson-sidebar">
+        <div class="video-box">
+            <h2>🎬 VIDEO BÀI GIẢNG</h2>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/nZ9_W_39Iis" allowfullscreen></iframe>
+                <h3>Sự thịnh trị thời Lý</h3>
+            </div>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/W9m0z6Wq3Y4" allowfullscreen></iframe>
+                <h3>Kháng chiến Nguyên Mông</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

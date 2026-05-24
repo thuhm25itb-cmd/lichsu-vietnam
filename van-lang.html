@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Văn Lang - Âu Lạc | Sử Việt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS GỘP CHUNG TỪ STYLE BẮC THUỘC */
+        :root {
+            --main: #8B0000;
+            --gold: #d4af37;
+            --dark: #2c1b12;
+            --bg-light: #f8f4ea;
+        }
+
+        * { margin: 0; padding: 0; box-box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-light); color: #333; }
+
+        /* NAVBAR */
+        nav {
+            background: #2c1b12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 80px;
+            color: white;
+        }
+        .logo { font-weight: 700; font-size: 24px; color: var(--gold); }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-size: 14px; }
+
+        /* HERO VĂN LANG */
+        .van-lang-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/vanlang-hero.PNG');
+            background-size: cover;
+            background-position: center;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            padding: 0 100px;
+            color: white;
+            border-bottom: 4px solid var(--gold);
+        }
+        .lesson-overlay { max-width: 800px; }
+        .lesson-overlay h1 { font-size: 65px; margin-bottom: 10px; }
+        .lesson-overlay p { font-size: 20px; line-height: 1.6; margin-bottom: 20px; font-weight: 300; }
+        .lesson-info { display: flex; gap: 30px; font-size: 16px; opacity: 0.9; }
+
+        /* LAYOUT */
+        .lesson-layout {
+            display: flex;
+            gap: 30px;
+            padding: 40px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .lesson-main { flex: 2.2; }
+        .lesson-sidebar { flex: 1; }
+
+        /* CONTENT BOX */
+        .content-box {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .content-box h2 { color: var(--main); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+
+        /* INFOBOX THU NHỎ */
+        .infobox-mini {
+            float: right;
+            width: 260px;
+            background: #fffdf7;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            margin-left: 25px;
+            padding: 15px;
+            font-size: 13px;
+        }
+        .infobox-mini h4 { text-align: center; color: var(--main); border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; }
+        .infobox-mini table { width: 100%; border-collapse: collapse; }
+        .infobox-mini td { padding: 5px 0; border-bottom: 1px dotted #f0f0f0; }
+
+        /* EVENT GRID */
+        .event-grid { display: flex; gap: 20px; margin-top: 20px; }
+        .event-card { flex: 1; background: #fffdf7; border-radius: 18px; border: 1px solid #eee; overflow: hidden; transition: 0.3s; }
+        .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .event-card img { width: 100%; height: 160px; object-fit: cover; }
+        .event-card h3 { padding: 15px 15px 5px; font-size: 16px; }
+        .event-card p { padding: 0 15px 20px; font-size: 13px; color: #666; line-height: 1.5; }
+
+        /* CHARACTER ROW */
+        .character-row { display: flex; gap: 20px; }
+        .mini-character { flex: 1; display: flex; gap: 15px; background: #fffdf7; border-radius: 18px; border: 1px solid #eee; overflow: hidden; align-items: center; }
+        .mini-character img { width: 140px; height: 140px; object-fit: cover; }
+        .mini-character div { padding: 15px; }
+        .mini-character h3 { font-size: 17px; margin-bottom: 8px; }
+        .mini-character p { font-size: 13px; color: #555; margin-bottom: 12px; }
+
+        /* BUTTONS */
+        button, .all-video-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: var(--main);
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .btn-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #8B0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.btn-link:hover { background: #d4af37; color: black; }
+        button:hover { background: var(--gold); color: black; }
+
+        /* QUIZ BOX */
+        .quiz-box {
+            background: #fff2cc;
+            border-radius: 20px;
+            padding: 25px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* SIDEBAR VIDEO */
+        .video-box { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .video-item { margin-bottom: 25px; }
+        .video-item iframe { width: 100%; height: 200px; border-radius: 15px; margin-bottom: 12px; border: none; }
+        .video-item h3 { font-size: 15px; margin-bottom: 5px; }
+        .video-item p { font-size: 13px; color: #666; }
+        .all-video-btn { width: 100%; margin-top: 10px; }
+        .clear { clear: both; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SỬ VIỆT</div>
+    <ul>
+        <li><a href="index.html" class="nav-item">Trang chủ</a></li>
+        <li><a href="#" class="nav-item ">Hành trình lịch sử</a></li>
+        <li><a href="#" class="nav-item">Quiz</a></li>
+        <li><a href="#" class="nav-item">Nhân vật</a></li>
+    </ul>
+</nav>
+
+<section class="lesson-hero van-lang-bg">
+    <div class="lesson-overlay">
+        <h1>VĂN LANG - ÂU LẠC</h1>
+        <p>Thời kỳ mở đầu lịch sử dân tộc Việt Nam với các vua Hùng và An Dương Vương. Đây là nền tảng hình thành bản sắc văn hóa và truyền thống của người Việt.</p>
+        <div class="lesson-info">
+            <span>📅 Khoảng 700 TCN – 179 TCN</span>
+            <span>📍 Khu vực sông Hồng và sông Mã</span>
+        </div>
+    </div>
+</section>
+
+<section class="lesson-layout">
+    <div class="lesson-main">
+        
+        <div class="content-box">
+            <h2>📖 GIỚI THIỆU</h2>
+            <div class="infobox-mini">
+                <h4>Thông tin cốt lõi</h4>
+                <table>
+                    <tr><td><b>Thời kỳ:</b></td><td>Đồ đồng</td></tr>
+                    <tr><td><b>Thủ đô:</b></td><td>Phong Châu & Cổ Loa</td></tr>
+                    <tr><td><b>Người đứng đầu:</b></td><td>Hùng Vương</td></tr>
+                </table>
+            </div>
+            <p>
+                Cách đây hơn 2700 năm, các bộ lạc Lạc Việt sinh sống trên vùng đất phía Nam sông Dương Tử và lưu vực sông Hồng. Dưới sự lãnh đạo của các vua Hùng, nhà nước Văn Lang ra đời – nhà nước đầu tiên trong lịch sử dân tộc. Sau đó, An Dương Vương hợp nhất các bộ tộc Lạc Việt và Âu Việt để lập ra nước Âu Lạc.
+            </p>
+            <div class="clear"></div>
+        </div>
+
+        <div class="content-box">
+             <h2>⭐ SỰ KIỆN NỔI BẬT</h2>
+             <div class="event-grid">
+        
+                 <div class="event-card">
+                     <a href="chi-tiet-nha-nuoc.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/nhanuocvanlang.PNG">
+                     <h3>Nhà nước Văn Lang</h3>
+                     <p>Các vua Hùng dựng nước Văn Lang, đặt nền móng cho quốc gia đầu tiên.</p>
+                      </a>
+                 </div>
+
+                 <div class="event-card">
+                     <a href="chi-tiet-co-loa.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/co-loa.PNG">
+                     <h3>Thành Cổ Loa</h3>
+                     <p>An Dương Vương xây thành Cổ Loa với kiến trúc xoáy ốc độc đáo bậc nhất.</p>
+                     </a>
+                 </div>
+
+                 <div class="event-card">
+                    <a href="chi-tiet-dong-son.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/trong-dong.PNG">
+                     <h3>Văn hóa Đông Sơn</h3>
+                     <p>Đỉnh cao nghệ thuật đúc đồng với biểu tượng Trống đồng Đông Sơn.</p>
+                     </a>
+                 </div>
+
+             </div>
+        </div>
+
+        <div class="character-row">
+            <div class="mini-character">
+                 <img src="images/hungvuong.jpg">
+                 <div>
+                     <h3>Hùng Vương</h3>
+                    <p>Người có công dựng nước, dạy dân cày cấy.</p>
+                    <a href="chi-tiet-hung-vuong.html" class="btn-link">Xem chi tiết</a>
+                </div>
+             </div>
+             <div class="mini-character">
+                     <img src="images/anduongvuong.PNG">
+             <div>
+                     <h3>An Dương Vương</h3>
+                     <p>Vị vua thống nhất Âu Việt và Lạc Việt.</p>
+                    <a href="chi-tiet-an-duong-vuong.html" class="btn-link">Xem chi tiết</a>
+             </div>
+             </div>
+        </div>
+
+        <div class="quiz-box">
+            <div>
+                <h3>🧠 QUIZ NHANH</h3>
+                <p>Trả lời câu hỏi nhanh để kiểm tra kiến thức của bạn!</p>
+            </div>
+            <button onclick="location.href='quiz.html?topic=ly-tran'">
+             Làm quiz ngay >
+            </button>
+        </div>
+    </div>
+
+    <div class="lesson-sidebar">
+        <div class="video-box">
+            <h2>🎬 VIDEO BÀI GIẢNG</h2>
+            <div class="video-item">
+                <video controls width="100%">
+                    <source src="videos/vanlang1.mp4" type="video/mp4">
+                </video>
+                <h3>1. Sự ra đời nước Văn Lang</h3>
+                <p>Tìm hiểu về quá trình hình thành nhà nước sơ khai.</p>
+                </div>
+            <div class="video-item">
+                <iframe src="https://youtu.be/OW14A9dPlms?si=1vShgPId6DABUO29" allowfullscreen></iframe>
+                <h3>2. An Dương Vương & Cổ Loa</h3>
+                <p>Câu chuyện xây thành và nỏ thần liên châu.</p>
+            </div>
+            <button class="all-video-btn">Xem tất cả video</button>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

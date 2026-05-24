@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Bắc Thuộc | Sử Việt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --main: #8B0000; 
+            --gold: #FFD700;
+            --dark: #2c1b12;
+            --bg-light: #fdfaf1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-light); color: #333; }
+
+        nav{
+    background:#2c1b12;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:10px 60px;   /* giảm padding */
+    height:70px;         /* giảm chiều cao */
+    color:white;
+}
+
+/* LOGO nhỏ lại */
+.logo{
+    font-weight:700;
+    font-size:24px;  /* giảm từ 32px */
+    color:var(--gold);
+    text-decoration:none;
+}
+
+/* MENU gọn hơn */
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;   /* giảm khoảng cách */
+}
+
+nav ul li a{
+    font-size:14px;   /* nhỏ hơn */
+    font-weight:500;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:var(--gold);
+}
+        
+        .nav-item.active { color: var(--gold); }
+        .nav-item:hover { color: var(--gold); }
+
+        /* HERO - Đã đổi tên thành bac-thuoc-bg cho đúng bài học */
+        .bac-thuoc-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/bac-thuoc-hero.PNG');
+            background-size: cover; background-position: center;
+            height: 65vh; display: flex; align-items: center; padding: 0 80px; color: white; border-bottom: 5px solid var(--gold);
+        }
+        
+        /* Đã sửa H1 thành màu TRẮNG theo yêu cầu của bạn */
+        .lesson-overlay h1 { 
+            font-size: 70px; 
+            margin-bottom: 15px; 
+            color: white; 
+            text-transform: uppercase;
+        }
+        .lesson-overlay p { font-size: 22px; max-width: 900px; line-height: 1.6; font-weight: 300; }
+
+        /* GIỮ NGUYÊN LAYOUT ĐỂ ĐỒNG BỘ */
+        .lesson-layout { display: flex; gap: 40px; padding: 50px 80px; max-width: 1600px; margin: 0 auto; }
+        .lesson-main { flex: 2.5; }
+        .lesson-sidebar { flex: 1; }
+
+        .content-box { background: white; border-radius: 25px; padding: 40px; margin-bottom: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .content-box h2 { color: var(--main); margin-bottom: 25px; font-size: 28px; border-left: 5px solid var(--gold); padding-left: 15px; }
+
+        .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .event-card { background: #fffdf7; border-radius: 20px; border: 1px solid #eee; overflow: hidden; transition: 0.4s; }
+        .event-card img { width: 100%; height: 200px; object-fit: cover; }
+        .event-card h3 { padding: 20px 20px 10px; font-size: 18px; }
+        .event-card p { padding: 0 20px 20px; font-size: 14px; color: #555; }
+
+        .character-row { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 35px; }
+        .mini-character { display: flex; gap: 20px; background: #fffdf7; border-radius: 20px; border: 1px solid #eee; overflow: hidden; align-items: center; padding: 10px; }
+        .mini-character img { width: 150px; height: 150px; border-radius: 15px; object-fit: cover; }
+
+        .discover-btn-link { 
+            display: inline-block; padding: 12px 25px; background: var(--main); color: white !important; 
+            text-decoration: none; border-radius: 12px; font-size: 14px; font-weight: 600; 
+            margin: 0 20px 20px; transition: 0.3s; 
+        }
+
+        .quiz-box { 
+            background: #fff2cc; border-radius: 25px; padding: 40px; 
+            display: flex; justify-content: space-between; align-items: center;
+            border: 2px dashed var(--gold);
+        }
+        .quiz-box button { 
+            background: var(--dark); color: white; border: none; padding: 15px 35px; 
+            border-radius: 15px; font-weight: 600; cursor: pointer; 
+        }
+
+        .video-item iframe { width: 100%; height: 230px; border-radius: 20px; margin-bottom: 15px; border: none; }
+        .infobox-mini{
+    float:right;
+    width:260px;
+    background:#fffdf7;
+    border:1px solid #eee;
+    border-radius:15px;
+    margin-left:25px;
+    padding:15px;
+    font-size:13px;
+}
+
+.infobox-mini h4{
+    text-align:center;
+    color:#8B0000;
+    border-bottom:1px solid #eee;
+    padding-bottom:8px;
+    margin-bottom:10px;
+}
+
+.infobox-mini td{
+    padding:5px 0;
+    border-bottom:1px dotted #eee;
+}
+
+.clear{
+    clear:both;
+}
+.btn-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #8B0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.btn-link:hover { background: #d4af37; color: black; }
+        button:hover { background: var(--gold); color: black; }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">SỬ VIỆT</a>
+    <ul>
+        <li><a href="index.html" class="nav-item">Trang chủ</a></li>
+        <li><a href="#" class="nav-item ">Hành trình lịch sử</a></li>
+        <li><a href="#" class="nav-item">Quiz</a></li>
+        <li><a href="#" class="nav-item">Nhân vật</a></li>
+    </ul>
+</nav>
+
+<section class="bac-thuoc-bg"> 
+    <div class="lesson-overlay">
+        <h1>THỜI BẮC THUỘC</h1> 
+        <p>Hơn 1000 năm đấu tranh bền bỉ giữ gìn bản sắc văn hóa dân tộc và khát vọng giành lại độc lập tự do.</p>
+        <div class="lesson-info">
+            <span>📅 179 TCN – 938</span>
+            <span>📍 Giao Chỉ – Cửu Chân – Nhật Nam</span>
+            <span>⚔️ Hơn 1000 năm đấu tranh giành độc lập</span>
+        </div>
+    </div>
+</section>
+
+<section class="lesson-layout">
+    <div class="lesson-main">
+        <div class="content-box">
+
+    <h2>📖 GIỚI THIỆU THỜI BẮC THUỘC</h2>
+
+    <div class="infobox-mini">
+        <h4>Thông tin cốt lõi</h4>
+        <table>
+            <tr><td><b>Thời gian:</b></td><td>179 TCN – 938</td></tr>
+            <tr><td><b>Bối cảnh:</b></td><td>Bị đô hộ phương Bắc</td></tr>
+            <tr><td><b>Đặc điểm:</b></td><td>Đấu tranh liên tục</td></tr>
+        </table>
+    </div>
+
+    <p>
+        Sau khi nước Âu Lạc bị thôn tính, Việt Nam bước vào thời kỳ <b>Bắc thuộc</b> kéo dài hơn 1000 năm.
+        Đây là giai đoạn nhân dân ta bị các triều đại phong kiến phương Bắc cai trị, áp bức và đồng hóa văn hóa.
+    </p>
+
+    <p>
+        Tuy nhiên, tinh thần dân tộc không bị khuất phục. Trong suốt thời kỳ này, hàng loạt cuộc khởi nghĩa
+        đã nổ ra như <b>Hai Bà Trưng</b>, <b>Bà Triệu</b>, <b>Lý Bí</b>, và kết thúc bằng chiến thắng
+        <b>Bạch Đằng 938</b> của Ngô Quyền, mở ra thời kỳ độc lập lâu dài.
+    </p>
+
+    <div class="clear"></div>
+
+    </div>
+        <div class="content-box">
+             <h2>⭐ SỰ KIỆN NỔI BẬT</h2>
+             <div class="event-grid">
+                 <div class="event-card">
+                     <a href="chi-tiet-khoi-nghia-hai-ba-trung.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/khoinghia2batrung.WEBP">
+                     <h3>Khởi nghĩa Hai Bà Trưng</h3>
+                     <p>Cuộc khởi nghĩa đầu tiên đứng lên chống ách đô hộ phương Bắc.</p>
+                     </a>
+                 </div>
+                 <div class="event-card">
+                     <a href="chi-tiet-nuoc-van-xuan.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/vanxuan.PNG">
+                     <h3>Nước Vạn Xuân</h3>
+                     <p>Lý Nam Đế lập nên nhà nước độc lập sau nhiều năm Bắc thuộc.</p>
+                     </a>
+                 </div>
+                 <div class="event-card">
+                     <a href="chi-tiet-tran-bach-dang.html" style="text-decoration: none; color: inherit;">
+                     <img src="images/bachdang.JFIF">
+                     <h3>Trận Bạch Đằng 938</h3>
+                     <p>Ngô Quyền chấm dứt hoàn toàn thời kỳ Bắc thuộc kéo dài.</p>
+                     </a>
+                 </div>
+             </div>
+        </div>
+
+        <div class="character-row">
+            <div class="mini-character">
+                 <img src="images/ba-trieu.WEBP">
+                 <div>
+                     <h3>Bà Triệu</h3>
+                     <p>Nữ anh hùng với khát vọng cưỡi cơn gió mạnh, đạp luồng sóng dữ.</p>
+                     <a href="chi-tiet-ba-trieu.html" class="btn-link">Xem chi tiết</a>
+                 </div>
+            </div>
+            <div class="mini-character">
+                 <img src="images/ngo-quyen.jpg">
+                 <div>
+                     <h3>Ngô Quyền</h3>
+                     <p>Đánh bại quân Nam Hán trên sông Bạch Đằng.</p>
+                     <a href="chi-tiet-ngo-quyen.html" class="btn-link">Xem chi tiết</a>
+                 </div>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div>
+                <h3>🧠 QUIZ NHANH</h3>
+                <p>Kiểm tra kiến thức về thời kỳ đấu tranh giành độc lập!</p>
+            </div>
+            <button onclick="location.href='quiz.html?topic=ly-tran'">
+             Làm quiz ngay >
+            </button>
+        </div>
+    </div>
+
+    <div class="lesson-sidebar">
+        <div class="content-box">
+            <h2 style="font-size: 22px;">🎬 VIDEO</h2>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/nZ9_W_39Iis" allowfullscreen></iframe>
+                <h3 style="font-size: 16px; margin-top:10px;">Lịch sử thời Bắc thuộc</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
